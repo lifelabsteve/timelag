@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Timelag · 글로벌 시차 비교</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-mark"></div>
+          <div class="brand-text">
+            <h1>Timelag</h1>
+            <p>글로벌 시차 비교 · Seoul ↔ Chennai ↔ Bratislava ↔ Savannah</p>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="resetBtn" class="btn-ghost" title="현재 시각으로 리셋">
+            <span class="dot"></span>
+            <span>지금</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="cards" id="cards"></section>
+
+      <section class="timeline-section">
+        <div class="timeline-head">
+          <div>
+            <h2>24시간 타임라인</h2>
+            <p class="muted">아무 도시 행이나 드래그하면 해당 도시 기준으로 시간이 맞춰집니다. 연하게 칠해진 영역이 업무시간(08:00–17:00) 입니다.</p>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="swatch swatch-work"></span>업무시간</span>
+            <span class="legend-item"><span class="swatch swatch-night"></span>심야</span>
+            <span class="legend-item"><span class="swatch swatch-now"></span>선택 시각</span>
+          </div>
+        </div>
+        <div class="timeline-wrap" id="timelineWrap"></div>
+      </section>
+
+      <section class="overlap">
+        <div class="overlap-head">
+          <h2>공통 업무시간</h2>
+          <p class="muted" id="overlapDesc">기준 도시 업무시간(08:00–17:00) 동안 다른 도시의 현지 시각을 표시합니다. 진한 영역은 해당 도시도 업무시간인 구간입니다.</p>
+        </div>
+        <div id="overlapBars" class="overlap-bars"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>업무시간 기준 08:00 – 17:00 · DST 자동 반영</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
